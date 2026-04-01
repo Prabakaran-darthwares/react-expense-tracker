@@ -41,6 +41,9 @@ const FormControl = ({ showAlert }) => {
 
   // delete transaction
   const deleteTransaction = (id) => {
+    if (!window.confirm("Are you sure you want to delete this transaction?")) {
+      return;
+    }
     const filteredItem = transactions.filter((item) => item.id !== id);
     setTransactions(filteredItem);
     showAlert({
